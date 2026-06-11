@@ -1,0 +1,141 @@
+:root {
+  --bg: #0b0d12;
+  --panel: #141821;
+  --border: #232a38;
+  --text: #e6e9ef;
+  --muted: #8a93a6;
+  --accent: #6ea8fe;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px 120px;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 0 0 4px;
+}
+
+.sub {
+  color: var(--muted);
+  margin: 0 0 28px;
+  font-size: 14px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+input[type="text"] {
+  flex: 1;
+  background: #0e1218;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+button {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: #07101f;
+  font-weight: 600;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+ul.todos {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+ul.todos li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+ul.todos li.done span.label {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.label {
+  flex: 1;
+}
+
+.peers {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.pill {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #0e1218;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.cursor {
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-2px, -2px);
+  z-index: 50;
+  transition:
+    left 60ms linear,
+    top 60ms linear;
+}
+
+.cursor .tag {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: #07101f;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status {
+  font-size: 12px;
+  color: var(--muted);
+}

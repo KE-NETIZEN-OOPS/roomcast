@@ -1,0 +1,30 @@
+{
+  "name": "@roomcast/client",
+  "version": "0.1.0",
+  "description": "Typed client SDK for the roomcast real-time collaboration engine: rooms, presence, and a Last-Writer-Wins CRDT over WebSockets.",
+  "license": "MIT",
+  "author": "Abed Kamau",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}

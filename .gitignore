@@ -1,0 +1,24 @@
+# Go build artifacts
+/bin/
+*.exe
+*.test
+*.out
+
+# Node
+node_modules/
+dist/
+.next/
+*.tsbuildinfo
+
+# Vendored deps / local databases
+/vendor/
+*.db
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Env
+.env
+.env.local

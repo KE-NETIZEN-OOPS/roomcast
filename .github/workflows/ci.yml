@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    name: Go (engine)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.25"
+          cache: true
+
+      - name: Download modules
+        run: go mod download
+
+      - name: gofmt check
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "The following files are not gofmt-formatted:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Build
+        run: go build ./...
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test (race detector)
+        run: go test -race -count=1 ./...
+
+      - name: Build with redis broker tag
+        run: go build -tags redis ./...
+
+  node:
+    name: Node (SDK + demo)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # ---- SDK ----
+      - name: Install SDK
+        working-directory: sdk
+        run: npm install
+
+      - name: Typecheck SDK
+        working-directory: sdk
+        run: npm run typecheck
+
+      - name: Test SDK
+        working-directory: sdk
+        run: npm test
+
+      - name: Build SDK
+        working-directory: sdk
+        run: npm run build
+
+      # ---- Demo (depends on the built SDK) ----
+      - name: Install demo
+        working-directory: examples/demo
+        run: npm install
+
+      - name: Build demo
+        working-directory: examples/demo
+        run: npm run build
